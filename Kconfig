@@ -1,0 +1,26 @@
+menu "GPIO Button Configuration"
+
+    config GPIO_BUTTON_DEBOUNCE_MS
+        int "按键消抖静默期（毫秒）"
+        default 30
+        range 1 500
+        help
+            边沿后电平保持稳定满此时长才确认状态。
+            每个边沿都会重置消抖定时。
+
+    config GPIO_BUTTON_LONG_MS
+        int "长按判定时长（毫秒）"
+        default 1000
+        range 100 5000
+        help
+            按住满此时长触发 GPIO_BUTTON_EVT_LONG，不等松手。
+
+    config GPIO_BUTTON_STARTUP_FILTER_MS
+        int "启动毛刺过滤窗口（毫秒）"
+        default 500
+        range 0 5000
+        help
+            gpio_button_init() 后这段时间内的按键事件一律丢弃。
+            上电时按键电平未稳定（绑带脚、上拉刚使能）。
+
+endmenu

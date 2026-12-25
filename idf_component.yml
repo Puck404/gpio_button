@@ -1,0 +1,8 @@
+## 组件元数据。通过 git 来源使用时，版本号由仓库 tag 决定
+name: gpio_button
+description: "GPIO button component for ESP-IDF: edge interrupt + debounce + short/long press state machine"
+license: Apache-2.0
+tags:
+  - button
+  - gpio
+  - input
